@@ -1,0 +1,22 @@
+/* Kosmetika do‘koni: pastel tokcha: lavanda va shaftoli fonlar, Gloock serif sarlavhalar, rang dog‘i (swatch) bilan belgilangan mahsulot kartalari. */
+:root{--bg:#f6f1fb;--surface:#fff;--ink:#3b1730;--muted:#6f5368;--line:#e3d6ee;--peach:#ffd9c7;--lav:#e6dcf6;--radius:28px;--btn-radius:999px;--display:"Gloock",Georgia,serif;--body:"Figtree",system-ui,sans-serif}
+h1,h2,h3,h4{font-weight:400}h1{font-size:clamp(2.4rem,5vw,4.1rem);line-height:1.04}
+.hero{background:linear-gradient(180deg,var(--bg) 0 70%,var(--peach) 70%)}
+.hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:end;padding-top:clamp(30px,5vw,70px)}
+.hero-copy{display:grid;gap:20px;justify-items:start;padding-bottom:clamp(30px,5vw,60px)}.shelf,.hero-in .cover{width:100%}.hero-in .cover{border-radius:28px 28px 0 0;aspect-ratio:4/3;object-fit:cover}
+.routine{display:grid;gap:26px;justify-items:start}
+.routine-head{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:end;width:100%}.routine-head h2{flex:1 1 100%}
+.toggle{display:inline-flex;background:var(--lav);border-radius:999px;padding:5px}.toggle button{border:0;background:transparent;min-height:44px;padding:8px 22px;border-radius:999px;font-weight:700}.toggle button[aria-pressed=true]{background:var(--ink);color:#fff}
+.skin{display:grid;gap:4px;font-weight:600;min-width:200px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:s;width:100%}
+.steps li{counter-increment:s;background:var(--surface);border-radius:var(--radius);padding:26px;display:grid;gap:8px;align-content:start;border:1px solid var(--line)}
+.steps li::before{content:counter(s);font:400 2.6rem/1 var(--display);color:var(--accent)}.steps b{font:400 1.4rem var(--display)}
+.items{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}.group-title{font-size:1.7rem}
+.item{background:var(--surface);border-radius:var(--radius);padding:24px;display:grid;gap:6px;align-content:start}
+.item::before{content:"";width:64px;height:40px;margin-bottom:10px;border-radius:60% 40% 55% 45%/55% 60% 40% 45%;background:var(--peach);transform:rotate(-8deg)}
+.item:nth-child(3n+2)::before{background:var(--lav)}.item:nth-child(3n)::before{background:#f6e7b5}
+.item:has(.item-img)::before{display:none}
+.item-name{font:400 1.35rem var(--display)}.item-meta{order:3}.item-price{order:4}.item-link{order:5;color:var(--accent)}
+.visit{background:var(--lav)}.foot{background:var(--ink)}
+.form{background:#fff;border-radius:28px;padding:clamp(20px,3vw,34px)}
+@media(max-width:860px){.hero-in,.steps{grid-template-columns:minmax(0,1fr)}.hero{background:var(--bg)}}

@@ -1,0 +1,32 @@
+{% extends "business_sites/base.html" %}
+{% load static %}
+{% block title %}{{ site.title }}: {{ site.hero }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-copy"><h1>{{ site.hero }}</h1><p class="lead">{{ site.description }}</p><a class="btn" href="#routine">Parvarish tartibini tuzish</a></div>
+    {% if site.cover_image_url %}<img class="cover" src="{{ site.cover_image_url }}" alt="">{% else %}<svg class="shelf" viewBox="0 0 460 340" aria-hidden="true"><rect x="10" y="280" width="440" height="14" rx="7" fill="#3b1730"/>
+      <rect x="40" y="150" width="70" height="130" rx="14" fill="#ffcfb8"/><rect x="58" y="120" width="34" height="34" rx="6" fill="#3b1730"/>
+      <rect x="130" y="200" width="96" height="80" rx="18" fill="#fff"/><rect x="130" y="190" width="96" height="24" rx="8" fill="#b7a3e0"/>
+      <path d="M260 280V130q0-20 20-20h20q20 0 20 20v150z" fill="#8a2160"/><rect x="278" y="70" width="24" height="44" rx="4" fill="#e9dff7"/>
+      <circle cx="390" cy="238" r="42" fill="#f6e7b5"/><rect x="370" y="182" width="40" height="22" rx="5" fill="#3b1730"/><rect x="380" y="202" width="20" height="8" fill="#3b1730"/>
+      <circle cx="300" cy="60" r="8" fill="#ffcfb8"/><circle cx="96" cy="94" r="5" fill="#b7a3e0"/></svg>{% endif %}
+  </div>
+</section>
+<section class="routine wrap block" id="routine" data-picker="am">
+  <div class="routine-head">
+    <h2>Kunlik parvarish tartibi</h2>
+    <div class="toggle" role="group" aria-label="Vaqt"><button type="button" data-pick="am">Ertalab</button><button type="button" data-pick="pm">Kechqurun</button></div>
+    <label class="skin"><span>Teri turi</span><select data-skin><option value="dry">Quruq</option><option value="oily">Yog‘li</option><option value="combo">Aralash</option><option value="sens">Sezgir</option></select></label>
+  </div>
+  <ol class="steps" data-panel="am"><li><b>Yuvish</b><span data-for="wash"></span></li><li><b>Namlash</b><span data-for="cream"></span></li><li><b>Quyoshdan himoya</b><span>SPF 50 quyosh kremi, tashqariga chiqishdan 15 daqiqa oldin.</span></li></ol>
+  <ol class="steps" data-panel="pm" hidden><li><b>Yuvish</b><span data-for="wash"></span></li><li><b>Zardob</b><span data-for="serum"></span></li><li><b>Namlash</b><span data-for="cream"></span></li></ol>
+  <a class="btn" data-skin-link href="{% url 'contact' %}?skin_type=Quruq&amp;topic=Parvarish+tartibi">Shu tartib bo‘yicha maslahat olish</a>
+</section>
+<section class="wrap block">
+  <h2>Mahsulotlar</h2>
+  {% include "business_sites/_items.html" %}
+</section>
+{% include "business_sites/_faq.html" %}
+{% include "business_sites/_visit.html" %}
+{% endblock %}
